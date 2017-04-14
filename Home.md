@@ -27,21 +27,22 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 * perm_unlink => hace referencia a la permisologia de eliminar, su valor puede ser 0 o 1
 
 
-Como añadir un Custom button en el header de un list view (tree)?
+** Como añadir un Custom button en el header de un list view (tree)? **
 
-PASO 1: El primer paso sera crear un archivo xml (qweb) que va a contener el boton, su contenido sera el siguiente
+PASO 1: El primer paso sera crear un archivo xml (qweb) que va a contener el boton, este ira en la siguiente ubicacion **static/src/xml/custom_button.xml**
+su contenido sera el siguiente
 
-<?xml version="1.0" encoding="UTF-8"?>
+`<?xml version="1.0" encoding="UTF-8"?>`
 
-<templates id="template" xml:space="preserve">
-    <t t-extend="ListView.buttons">
-        <t t-jquery="button.o_list_button_add" t-operation="after">
-            <t t-if="widget.model=='my_module.my_model'">
-                <button class="btn btn-primary btn-large" id="custom_btn" name='custom_button' type="button">Custom Button</button>
-            </t>
-        </t>
-    </t>
-</templates>
+`<templates id="template" xml:space="preserve">`
+    `<t t-extend="ListView.buttons">`
+        `<t t-jquery="button.o_list_button_add" t-operation="after">`
+            `<t t-if="widget.model=='my_module.my_model'">`
+                `<button class="btn btn-primary btn-large" id="custom_btn" name='custom_button' type="button">Custom Button</button>`
+            `</t>`
+        `</t>`
+    `</t>`
+`</templates>`
 
 Explicación: 
 * t-extend="ListView.buttons" => esto extiende al widget ListView, que es donde vamos a insertar nuestro boton
