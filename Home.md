@@ -9,7 +9,7 @@ Se debe agregar el atributo _rec_name al modelo este llevara por valor el nombre
 **Como crear los archivos de control de restricciones y seguridad de grupos en odoo 10**
 
 PASO 1:
-Se creara 2 archivos en la carpeta MY_MODULE/security/ si no existe la carpeta créala. 1
+Se creara 2 archivos en la carpeta MY_MODULE/security/ si no existe la carpeta créala. 
 
 NOTA: si usaste el scaffold de odoo 10 para crear tu modulo esta carpeta estará creada con un archivo dentro.
 
@@ -25,4 +25,26 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 * perm_write => hace referencia a la permisologia de escribir, su valor puede ser 0 o 1
 * perm_create => hace referencia a la permisologia de crear, su valor puede ser 0 o 1
 * perm_unlink => hace referencia a la permisologia de eliminar, su valor puede ser 0 o 1
+
+
+Como añadir un Custom button en el header de un list view (tree)?
+
+PASO 1: El primer paso sera crear un archivo xml (qweb) que va a contener el boton, su contenido sera el siguiente
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<templates id="template" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="button.o_list_button_add" t-operation="after">
+            <t t-if="widget.model=='my_module.my_model'">
+                <button class="btn btn-primary btn-large" id="custom_btn" name='custom_button' type="button">Custom Button</button>
+            </t>
+        </t>
+    </t>
+</templates>
+
+Explicación: 
+* t-extend="ListView.buttons" => esto extiende al widget ListView, que es donde vamos a insertar nuestro boton
+* t-jquery="button.o_list_button_add" t-operation="after" => esto hace referencia a la accion que vamos a realizar dentro del widget, aqui estamos indicando que nuestro boton se va a posicionar despues del boton Crear que trae odoo por defecto, NOTA: o_list_button_add esta es la clase del boton crear por defecto.
+
 
