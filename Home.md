@@ -32,8 +32,8 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 PASO 1: El primer paso sera crear un archivo xml (qweb) que va a contener el boton, este ira en la siguiente ubicacion **static/src/xml/custom_button.xml**
 su contenido sera el siguiente
 
-`<?xml version="1.0" encoding="UTF-8"?>
-<templates id="template" xml:space="preserve">
+    <?xml version="1.0" encoding="UTF-8"?>
+    <templates id="template" xml:space="preserve">
     <t t-extend="ListView.buttons">
         <t t-jquery="button.o_list_button_add" t-operation="after">
             <t t-if="widget.model=='my_module.my_model'">
@@ -41,7 +41,7 @@ su contenido sera el siguiente
             </t>
         </t>
     </t>
-</templates>`
+    </templates>
 
 Explicación: 
 * t-extend="ListView.buttons" => esto extiende al widget ListView, que es donde vamos a insertar nuestro boton
@@ -59,7 +59,7 @@ Ahora te preguntaras como le agregas una accion al boton? hay que realizar un pa
 PASO 3: Crear un archivo js, que guardaremos en la siguiente ubicacion **static/src/js/custom_button_actions.js**
 contendra la siguiente informacion.
 
-openerp.my_module = function (instance, local) {
+    openerp.my_module = function (instance, local) {
     var QWeb = openerp.web.qweb;
     var _t = instance.web._t;
     var self = this;
@@ -81,15 +81,16 @@ openerp.my_module = function (instance, local) {
             alert("presionado el boton");
         }
     });
-};
+    };
 
 explicación:
 * **this.$buttons.find('#custom_btn').click(this.proxy('my_accion'));** => con esta linea obtenemos el boton y le agregamos la accion que seria la funcion declarada "my_accion", se debe tener en cuenta que estamos obteniendo el boton por medio del id que fue declarado en la vista qweb. la función **this.proxy** buscara la funcion que le asignaremos al evento. En la función my_accion declararemos toda la logia que hará el boton al presionarlo.
 
 PASO 4: Crear otro archivo xml el que contendrá la importación del archivo creado anteriormente, para que odoo pueda reconocerlo. este archivo lo ubicaremos en la carpeta views del modulo siempre se acostumbra a ponerle como nombre a este archivo el nombre del modulo con la extension.  **views/my_module.xml**, va a contener las siguiente lineas.
 
-<?xml version="1.0" encoding="utf-8"?>
-<openerp>
+    <?xml version="1.0" encoding="utf-8"?>
+
+    <openerp>
     <data>
         <template id="assets_backend" name="project assets" inherit_id="web.assets_backend">
             <xpath expr="." position="inside">
@@ -97,7 +98,7 @@ PASO 4: Crear otro archivo xml el que contendrá la importación del archivo cre
             </xpath>
         </template>
     </data>
-</openerp>
+    </openerp>
 
 Con este codigo incluimos el archivo js para que odoo lo cargue directamente. Listo con este tendremos nuestro custom button en el header del list view.
 
