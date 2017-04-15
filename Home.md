@@ -32,16 +32,16 @@ id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 PASO 1: El primer paso sera crear un archivo xml (qweb) que va a contener el boton, este ira en la siguiente ubicacion **static/src/xml/custom_button.xml**
 su contenido sera el siguiente
 
-`<?xml version="1.0" encoding="UTF-8"?>`
-`<templates id="template" xml:space="preserve">`
-    `<t t-extend="ListView.buttons">`
-        `<t t-jquery="button.o_list_button_add" t-operation="after">`
-            `<t t-if="widget.model=='my_module.my_model'">`
-                `<button class="btn btn-primary btn-large" id="custom_btn" name='custom_button' type="button">Custom Button</button>`
-            `</t>`
-        `</t>`
-    `</t>`
-`</templates>`
+`<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="button.o_list_button_add" t-operation="after">
+            <t t-if="widget.model=='my_module.my_model'">
+                <button class="btn btn-primary btn-large" id="custom_btn" name='custom_button' type="button">Custom Button</button>
+            </t>
+        </t>
+    </t>
+</templates>`
 
 Explicación: 
 * t-extend="ListView.buttons" => esto extiende al widget ListView, que es donde vamos a insertar nuestro boton
@@ -59,29 +59,28 @@ Ahora te preguntaras como le agregas una accion al boton? hay que realizar un pa
 PASO 3: Crear un archivo js, que guardaremos en la siguiente ubicacion **static/src/js/custom_button_actions.js**
 contendra la siguiente informacion.
 
-`openerp.my_module = function (instance, local) {`
-    `var QWeb = openerp.web.qweb;`
-    `var _t = instance.web._t;`
-    `var self = this;`
+openerp.my_module = function (instance, local) {
+    var QWeb = openerp.web.qweb;
+    var _t = instance.web._t;
+    var self = this;
 
-    `instance.web.ListView.include({`
-        `render_buttons: function () {`
-            `var self = this;`
-            `var add_button = false;`
-            `if (!this.$buttons) { // Ensures that this is only done once`
-                `add_button = true;`
-            `}`
-            `this._super.apply(this, arguments); // Sets this.$buttons`
-            `if (add_button) {`
-                `this.$buttons.find('#custom_btn').click(this.proxy('my_accion'));`
-            `}`
-        `},`
-        `my_accion: function () {`
-            `var self = this;`
-           
-        `}`
-    `});`
-`}; `
+    instance.web.ListView.include({
+        render_buttons: function () {
+            var self = this;
+            var add_button = false;
+            if (!this.$buttons) { // Ensures that this is only done once
+                add_button = true;
+            }
+            this._super.apply(this, arguments); // Sets this.$buttons
+            if (add_button) {
+                this.$buttons.find('#custom_btn').click(this.proxy('my_accion'));
+            }
+        },
+        my_accion: function () {
+            var self = this;
+        }
+    });
+};
 
 PASO 4: Crear otro archivo xml el que contendrá la importación del archivo creado anteriormente, para que odoo pueda reconocerlo. 
 
